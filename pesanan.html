@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout Shopee Style</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f5f5f5;
+    }
+
+    header {
+      background-color: #ccc;
+      color: white;
+      padding: 15px 20px;
+      font-size: 18px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      font-size: 18px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .product-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .product-info {
+      display: flex;
+      align-items: center;
+    }
+
+    .product-info img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      margin-right: 15px;
+      border: 1px solid #ddd;
+    }
+
+    .product-title {
+      font-weight: bold;
+    }
+
+    .product-price {
+      text-align: right;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .payment-methods button {
+      padding: 10px 15px;
+      border: 1px solid #ccc;
+      background-color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .payment-methods button:hover {
+      background-color: #f0f0f0;
+    }
+
+    .summary {
+      text-align: right;
+      padding-top: 10px;
+      border-top: 1px solid #eee;
+    }
+
+    .summary div {
+      margin: 5px 0;
+    }
+
+    .summary .total {
+      font-weight: bold;
+      font-size: 18px;
+      color: #ee4d2d;
+    }
+
+    .place-order {
+      text-align: right;
+      margin-top: 20px;
+    }
+
+    .place-order button {
+      position: relative;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, #8e44ad, #3498db);
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      overflow: hidden;
+      z-index: 1;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .place-order button:hover {
+      box-shadow: 0 0 20px rgba(142, 68, 173, 0.6), 0 0 40px rgba(52, 152, 219, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .form-group {
+      margin: 10px 0;
+    }
+
+    .form-group input {
+      padding: 8px;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .voucher-box {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .voucher-box input {
+      flex: 1;
+    }
+
+    .voucher-box button {
+      padding: 8px 12px;
+      background: #f0f0f0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .voucher-box button:hover {
+      background: #e5e5e5;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #888;
+      margin-top: 5px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    Adidas | Checkout
+  </header>
+
+ 
+  <style>
+  
+ 
+
+    select, input {
+      display: block;
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+   
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <a href="index.html"><img src="panah.webp" alt="panah" width="50"></a>
+        <h3>Alamat Penerima</h3>
+        <form>
+          <label>Nama Lengkap</label><input type="text" required>
+          <label>No Telpon</label><input type="text" required>
+          <label>Nama Jalan dan Nomor Rumah</label><input type="text" placeholder="Jl. Sukamandi" required>
+          <label>RT/RW</label><input type="text" placeholder="RT 01/RW 05" required>
+          <label>Kelurahan/Desa dan Kecamatan</label><input type="text" placeholder="Kel. pasanggrahan, Kec. Maja" required>
+          <label>Kota/Kabupaten dan Provinsi</label><input type="text" placeholder="Majalengka, Jawa Barat" required>
+          <label>Kode Pos</label><input type="text" placeholder="17113" required>
+          </form>
+  
+  
+    <h2>Pilih Metode Pembayaran</h2>
+    <select id="payment-method" onchange="showForm()">
+      <option value="">-- Pilih --</option>
+      <option value="credit-card">Kartu Kredit</option>
+      <option value="bank-transfer">Transfer Bank</option>
+      <option value="e-wallet">E-Wallet</option>
+    </select>
+
+    <!-- Form Kartu Kredit -->
+    <div id="form-credit-card" class="payment-form hidden">
+      <h3>Kartu Kredit</h3>
+      <input type="text" placeholder="Nama di Kartu" />
+      <input type="text" placeholder="Nomor Kartu" />
+      <input type="text" placeholder="Tanggal Kadaluarsa (MM/YY)" />
+      <input type="text" placeholder="CVV" />
+    </div>
+
+    <!-- Form Transfer Bank -->
+    <div id="form-bank-transfer" class="payment-form hidden">
+      <h3>Transfer Bank</h3>
+      <p>Silakan transfer ke rekening berikut:</p>
+      <strong>Bank BCA - 1234567890 a.n. PT </strong>
+    </div>
+
+    <!-- Form E-Wallet -->
+    <div id="form-e-wallet" class="payment-form hidden">
+      <h3>E-Wallet</h3>
+      <label>
+        Pilih E-Wallet:
+        <select>
+          <option>Dana</option>
+          <option>OVO</option>
+          <option>GoPay</option>
+        </select>
+      </label>
+      <input type="text" placeholder="Nomor HP Terdaftar" />
+    </div>
+
+
+  <script>
+    function showForm() {
+      const method = document.getElementById("payment-method").value;
+
+      // Sembunyikan semua form
+      document.querySelectorAll(".payment-form").forEach(form => {
+        form.classList.add("hidden");
+      });
+
+      // Tampilkan form yang dipilih
+      if (method === "credit-card") {
+        document.getElementById("form-credit-card").classList.remove("hidden");
+      } else if (method === "bank-transfer") {
+        document.getElementById("form-bank-transfer").classList.remove("hidden");
+      } else if (method === "e-wallet") {
+        document.getElementById("form-e-wallet").classList.remove("hidden");
+      }
+    }
+
+    function submitPayment() {
+      const method = document.getElementById("payment-method").value;
+
+      if (!method) {
+        alert("Silakan pilih metode pembayaran terlebih dahulu.");
+        return;
+      }
+
+      alert("Pembayaran berhasil menggunakan metode: " + method);
+    }
+  </script>
+</body>
+</html>
+
+
+  
+
+    <div class="place-order">
+      <a href="pesanan _selesai.html"><button>Buat Pesanan</button></a>
+    </div>
+  </div>
+
+</body>
+</html>
